@@ -24,7 +24,7 @@ def run(output='results',seeds=20,alpha_points=12,g_values=None):
                         'n':n,'g':float(g),'alpha_rad':float(alpha),'rank':rank,
                         'energy':m['energy'],'psi5_abs':m['psi5'],
                         'angles_rad':json.dumps(angles.tolist()),
-                        'angular_displacements_rad':json.dumps(pentagon_displacements(angles)),
+                        'angular_displacements_rad':json.dumps(pentagon_displacements(angles).tolist()),
                         'star_edge_lengths':json.dumps(star_edge_lengths(angles)),
                         'classification':outcome,'cluster_count':len(found),
                         'linear_path_barrier_diagnostic':barrier,
