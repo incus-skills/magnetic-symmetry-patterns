@@ -23,3 +23,20 @@ The default sweep is intentionally bounded and deterministic. CI runs calibratio
 - Multi-start local-minimum search and preliminary straight-line barrier diagnostics.
 
 This is an angular point-particle model, not a quantitative model of real magnetic dipoles. Magnetic dipole orientation, vector-field geometry and translational degrees of freedom are outside the present experiment.
+
+## Current validation status
+
+The calibration suite contains seven tests. The full sweep writes one row per
+converged minimum to `results/sweep.csv`, three phase diagrams, and
+`results/summary.json`. Angular displacements are serialised as JSON arrays.
+
+The CSV's `linear_path_barrier_diagnostic` is deliberately not called an
+activation barrier: a straight interpolation is not a minimum-energy path and
+does not establish a saddle. Likewise, multiple optimiser endpoints are
+candidate minima until their Hessian stability and connecting barriers are
+validated. The summary therefore does not automatically declare the null
+hypothesis falsified.
+
+The model is a five-particle angular repulsion model on a unit circle with an
+external angular potential. It is a symmetry/energy-landscape test, not a
+full magnetostatic dipole-field simulation.
